@@ -3,28 +3,37 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "回涟 (Hui Lian) — a personal DSH Web theme: deep-sea colour tokens, custom wallpaper, frosted chat bubbles, and an animated thinking indicator.",
+  "description": "回涟：自定义壁纸、思考态动图、会话状态标志，并内置外观内核（主题 / 画风 / 侧边栏 / 对话背景 / 吉祥物）",
   "exports": {
-    ".": "./index.js",
+    ".": "./lib/index.js",
     "./client": "./client.js",
-    "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json"
   },
   "files": [
-    "index.js",
+    "lib",
     "client.js",
-    "cordis.patch.yml",
     "assets",
-    "locale/*.json",
+    "cordis.patch.yml",
+    "package.json",
+    "locale",
     "docs",
-    "icon.svg"
+    "LICENSE",
+    "NOTICE.md",
+    "README.md"
   ],
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true,
-      "inject": ["@deepseek-ai/dsh-client-ui-theme", "@deepseek-ai/dsh-client-ui-plugin-manager"]
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-theme",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
     }
-  }
+  },
+  "main": "lib/index.js"
 }

@@ -1,21 +1,39 @@
 # 回涟 / Hui Lian
 
-DSH（DeepSeek Harness）Web 端外观增强插件，为「画境 / painted-realm」补上三件事：
+DSH（DeepSeek Harness）Web 端外观插件，**单包含全部能力**：
 
-1. **自定义壁纸** —— 上传图片作全窗背景，支持透明度、模糊、暗化遮罩
-2. **思考态动图** —— 把「深度求索中」状态行换成自己的 GIF，可调尺寸与像素锐利度，并轮播语录
-3. **会话状态标志** —— 左侧会话列表的状态点
-   - 思考中：小鲸鱼转圈 / 原版圆环 / **自主上传动图**
-   - 已完成：鲸尾 / 明珠 / 原版绿点 / **自主上传图片**
-   - 两个元素各自独立的尺寸拖条（10–28px / 8–18px）
+## 一、外观内核（内置画境 painted-realm 1.1.0 构建产物，已改名为回涟）
 
-## 依赖
+- 5 套主题：海屿 / 晨曦 / 云穹 / 青釉 / 星穹
+- 4 套全窗画风：极简 / 矢量 / 动漫 / 像素
+- 侧边栏样式与磨砂质感
+- 6 种对话背景（含气泡）
+- 像素吉祥物与快捷浮层
+- 界面精调（圆角 / 超椭圆 / 面板浓度）
 
-设置界面由画境（`dsh-painted-realm`）的设置页承载：本插件在加载时注册
-`window.__huilianPanel`，画境渲染设置页末尾时调用它，从而让「壁纸与动效」
-和「会话状态标志」出现在同一页里。
+## 二、回涟自有
 
-**因此需要同时安装并启用 [`dsh-painted-realm`](https://www.npmjs.com/package/dsh-painted-realm)。**
+1. **自定义壁纸** —— 上传图片作全窗背景，可调透明度、模糊、暗化遮罩
+2. **思考态动图** —— 把「深度求索中」状态行换成自己的 GIF，可调尺寸与像素锐利度，轮播语录
+3. **会话状态标志** —— 左侧会话列表状态点
+   - 思考中：小鲸鱼转圈 / 原版圆环 / 自主上传动图
+   - 已完成：鲸尾 / 明珠 / 原版绿点 / 自主上传图片
+   - 两个元素各自独立尺寸拖条
+
+## 结构说明
+
+DSH 规定**一个包只能有一个 `./client` 客户端入口**，因此内核客户端与回涟客户端被合并进同一个模块：
+
+```
+client.js        456 KB   内核 386 KB + 回涟 68 KB，内联为一个模块
+lib/index.js     合并后的宿主入口（同时挂载两套路由）
+lib/realm-host.js    外观内核宿主：/api/dsh-painted-realm/*
+lib/huilian-host.js  回涟宿主：/huilian/bg、/thinking、/spin、/dot、/report
+assets/          素材（背景、吉祥物、字体、默认大肥鱼）
+```
+
+这样做的好处：插件列表只有一个条目，卸载即整体移除，不会留下孤儿包。
+代价：**内核升级时无法自动跟随**，需要重新取上游代码并重做一次内联。
 
 ## 安装
 
@@ -28,36 +46,24 @@ npm install <本仓库路径或 tarball>
 
 ## 使用
 
-设置 → **回涟** → 页面最下方：
+设置 → **回涟**，页面上依次是主题、画风、侧边栏、对话背景、吉祥物、界面精调，末尾是壁纸 / 思考态动图 / 会话状态标志。
 
-- 壁纸 / 思考态动图 / 会话状态标志三组设置
-- 配置保存在本机 localStorage，上传的文件存放在
-  `%APPDATA%\dsh-desktop\harness\dsh-huilian\`
-
-## 数据目录
+配置保存在本机 localStorage；上传文件存放在：
 
 ```
 <DSH_HOME>/dsh-huilian/
-├─ bg/        壁纸（≤ 20 MB，PNG / JPEG / WebP / GIF）
-├─ thinking/  思考态动图（≤ 15 MB，GIF / PNG / WebP）
+├─ bg/        壁纸（≤ 20 MB）
+├─ thinking/  思考态动图（≤ 15 MB）
 ├─ spin/      思考中标志（≤ 8 MB）
-├─ dot/       已完成标志（≤ 8 MB）
-└─ report.log 诊断上报
+└─ dot/       已完成标志（≤ 8 MB）
 ```
 
 ## 许可
 
 代码以 MIT 发布，见 [LICENSE](./LICENSE)。
 
-`assets/default-whale.gif` / `default-whale.png` 来自
-[dsh-plugin-wallpaper-engine](https://www.npmjs.com/package/dsh-plugin-wallpaper-engine)
-（MIT, © 2026 elysia395），详见 [NOTICE.md](./NOTICE.md)。
+`assets/` 中的吉祥物插画、场景背景与字体来自 `dsh-painted-realm`，适用其各自独立许可，**不随 MIT 授予**，详见 [NOTICE.md](./NOTICE.md)。
+
+`assets/default-whale.gif` / `default-whale.png` 来自 `dsh-plugin-wallpaper-engine`（MIT, © 2026 elysia395）。
 
 内置的鲸鱼与鲸尾图形为本仓库原创内联 SVG。
-
-## 开发
-
-```bash
-node --check client.js
-node --check index.js
-```

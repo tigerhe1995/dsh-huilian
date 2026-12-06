@@ -4,13 +4,11 @@ dist/
 *.tmp
 report.log
 
-# 第三方素材（各自独立许可，不入库）
-vendor/
+# 第三方素材：许可独立于 MIT，不入公开仓库
 assets/bg/
 assets/mascots/
 assets/fonts/
 assets/icon.png
-assets/icon.png.orig
 
 # 系统杂物
 .DS_Store
