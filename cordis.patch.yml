@@ -1,0 +1,3 @@
+- insert:
+    - id: huilian
+      name: '@local/dsh-huilian'

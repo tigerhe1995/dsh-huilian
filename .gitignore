@@ -1,0 +1,17 @@
+node_modules/
+dist/
+*.log
+*.tmp
+report.log
+
+# 第三方素材（各自独立许可，不入库）
+vendor/
+assets/bg/
+assets/mascots/
+assets/fonts/
+assets/icon.png
+assets/icon.png.orig
+
+# 系统杂物
+.DS_Store
+Thumbs.db
