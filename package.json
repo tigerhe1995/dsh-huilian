@@ -35,5 +35,8 @@
       ]
     }
   },
-  "main": "lib/index.js"
+  "main": "lib/index.js",
+  "dependencies": {
+    "dsh-painted-realm": "1.1.0"
+  }
 }
