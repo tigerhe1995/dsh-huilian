@@ -5468,7 +5468,7 @@ img[data-hl-icon] { display: block; }
         spinSize: clamp(p.spinSize === 15 ? 18 : p.spinSize, 10, 28, DEFAULTS.spinSize),
         dotStyle: p.dotStyle === 'native' || p.dotStyle === 'pearl' || p.dotStyle === 'gif' ? p.dotStyle : 'whale',
         dotFile: typeof p.dotFile === 'string' ? p.dotFile : '',
-        dotSize: clamp(p.dotSize, 8, 18, DEFAULTS.dotSize),
+        dotSize: clamp(p.dotSize, 8, 28, DEFAULTS.dotSize),
         dotTone: p.dotTone === 'green' || p.dotTone === 'gold' ? p.dotTone : 'cyan',
       };
     }
@@ -6358,7 +6358,7 @@ img[data-hl-icon] { display: block; }
               segDot('native', '原版绿点'),
               segDot('gif', '自主上传'))),
           settings.dotStyle === 'gif' ? statusBox('dot') : null,
-          slider('dotSize', '已完成尺寸', 8, 18, 'px'),
+          slider('dotSize', '已完成尺寸', 8, 28, 'px'),
 
           h('div', { style: tone.row },
             h('span', { style: tone.rowLabel }, '其中颜色'),
